@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=A2UI Preview
+Exec=example_a2_ui
+Icon=example_a2_ui
+Categories=Utility;
+Terminal=false

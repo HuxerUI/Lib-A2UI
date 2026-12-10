@@ -1,0 +1,32 @@
+[package]
+name     = "Lib-A2UI"
+version  = "0.1.0"
+standard = "c++23"
+
+# The library's public identity. huxerui.rules derives the resource namespace from it the way the CMake
+# declaration does, so both declarations project the same library. `name`, `id`, and `namespace` are the
+# identity `huxerui platform add` gives to the platform packages it writes.
+[package.metadata.huxerui]
+library   = "HuxerUI::A2UI"
+resources = "resources"
+name      = "Lib-A2UI"
+id        = "org.huxerui.lib.a2ui"
+namespace = "huxerui::a2ui"
+# Keep the module name A2UI while the package retains its Lib-A2UI identity.
+# huxerui.rules checks the module interface against the public header.
+cpp_modules_gen = false
+
+[dependencies]
+huxerui.huxerui = "0.5.5"
+
+[targets.huxerui_a2ui]
+kind = "lib"
+
+# The module an mcpp consumer imports; a CMake consumer includes the headers.
+[lib]
+path = "modules/A2UI.cppm"
+
+[build]
+# huxerui.rules selects the sources and transforms composables.
+sources      = []
+include_dirs = ["include"]
