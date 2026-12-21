@@ -4,6 +4,14 @@ Lib-A2UI is a C++ renderer for [A2UI 1.0](https://a2ui.org/) and [HuxerUI](https
 It renders Agent-defined surfaces as interactive HuxerUI views with incremental updates, data bindings, form
 validation, and two-way function calls. Applications link `HuxerUI::A2UI` and use the `huxerui::a2ui` namespace.
 
+## Showcase
+
+![An agent-generated meeting form highlights the selected date and confirms a design review for Alex Morgan](docs/showcase/design-review.webp)
+
+A simulated scheduling agent offers three times for a design review. Selecting a time highlights
+the date on the calendar. **Schedule meeting** sends the selection back to the agent, which replaces
+the form with a confirmation.
+
 ## Integration
 
 Use the HuxerUI 0.5.5 SDK. CMake consumers use CMake 3.20 or later and C++20. Load the SDK with
@@ -157,8 +165,8 @@ Application catalogs can define their own variants and map them to the host them
 
 ## Preview
 
-The [preview app](examples/preview) renders a studio booking form from a local simulated Agent. Select a time,
-edit the visitor name, and reserve the visit to see the same surface update to a confirmation. **Messages**
+The [preview app](examples/preview) renders a design review invitation from a simulated agent. Select a time,
+edit the attendee name, and schedule the meeting to see the same surface update to a confirmation. **Messages**
 shows the exchanged envelopes and model metadata. **Replay** restarts the exchange.
 
 ```sh

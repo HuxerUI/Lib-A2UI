@@ -196,28 +196,44 @@ View RenderButton(const ComponentContext& context, const BasicCatalogServices& s
           IconButton(std::move(*image), label).OnClick(action.invoke).With(Enabled{action.enabled}));
       if (!primary && !borderless) return button;
       auto style = UseEnvironment<IconButtonStyle>();
-      style.foreground = primary ? theme.colors.on_primary : theme.colors.primary;
-      if (primary) {
-        const auto& button_style = UseEnvironment<ButtonStyle>();
-        style.disabled_foreground = button_style.disabled_label;
-        button = std::move(button).With(
-            Background{action.enabled ? VisualFill(theme.colors.primary) : button_style.disabled_background},
-            CornerRadius(button_style.corner_radii));
-      }
+      const auto& button_style = UseEnvironment<ButtonStyle>();
+      [&](auto& icon, const auto& base) {
+        const auto tint = primary ? theme.colors.on_primary : theme.colors.primary;
+        if constexpr (requires { icon.normal; }) {
+          icon.normal.foreground = tint;
+          if (primary) {
+            icon.normal.background = theme.colors.primary;
+            icon.normal.corner_radii = base.normal.corner_radii;
+            icon.disabled.foreground = base.disabled.foreground;
+            icon.disabled.background = base.disabled.background;
+          }
+        } else {
+          icon.foreground = tint;
+          if (primary) {
+            icon.disabled_foreground = base.disabled_label;
+            button = std::move(button).With(
+                Background{action.enabled ? VisualFill(theme.colors.primary) : base.disabled_background},
+                CornerRadius(base.corner_radii));
+          }
+        }
+      }(style, button_style);
       return Theme(ThemeDefinition{}.Set(style), std::move(button));
     }
   }
   auto button = context.WithAccessibility(Button(label).OnClick(action.invoke).With(Enabled{action.enabled}));
   if (primary || borderless) {
     auto style = UseEnvironment<ButtonStyle>();
-    if (primary) {
-      style.background = theme.colors.primary;
-      style.label_style.foreground = theme.colors.on_primary;
-    } else {
-      style.background = Color::Transparent();
-      style.disabled_background = Color::Transparent();
-      style.label_style.foreground = theme.colors.primary;
-    }
+    const auto fill = primary ? theme.colors.primary : Color::Transparent();
+    [&](auto& button_style) {
+      if constexpr (requires { button_style.normal; }) {
+        button_style.normal.background = fill;
+        if (borderless) button_style.disabled.background = Color::Transparent();
+      } else {
+        button_style.background = fill;
+        if (borderless) button_style.disabled_background = Color::Transparent();
+      }
+    }(style);
+    style.label_style.foreground = primary ? theme.colors.on_primary : theme.colors.primary;
     return Theme(ThemeDefinition{}.Set(style), std::move(button));
   }
   return button;
