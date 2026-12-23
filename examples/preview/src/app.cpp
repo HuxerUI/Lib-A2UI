@@ -278,12 +278,7 @@ View ActionButton(const a2ui::ComponentContext& context) {
       Button(std::string(ReadString(label.value))).OnClick(action.invoke).With(Enabled{action.enabled && enabled}));
   if (ReadString(variant.value) != "primary")
     return button;
-  [&](auto& button_style) {
-    if constexpr (requires { button_style.normal; })
-      button_style.normal.background = theme.colors.primary;
-    else
-      button_style.background = theme.colors.primary;
-  }(style);
+  style.normal.background = theme.colors.primary;
   style.label_style = {Font::System(14.0F).WithWeight(FontWeight::SemiBold), theme.colors.on_primary};
   style.minimum_height = 46.0F;
   return Theme(ThemeDefinition{}.Set(style), std::move(button));

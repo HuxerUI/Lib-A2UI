@@ -197,42 +197,21 @@ View RenderButton(const ComponentContext& context, const BasicCatalogServices& s
       if (!primary && !borderless) return button;
       auto style = UseEnvironment<IconButtonStyle>();
       const auto& button_style = UseEnvironment<ButtonStyle>();
-      [&](auto& icon, const auto& base) {
-        const auto tint = primary ? theme.colors.on_primary : theme.colors.primary;
-        if constexpr (requires { icon.normal; }) {
-          icon.normal.foreground = tint;
-          if (primary) {
-            icon.normal.background = theme.colors.primary;
-            icon.normal.corner_radii = base.normal.corner_radii;
-            icon.disabled.foreground = base.disabled.foreground;
-            icon.disabled.background = base.disabled.background;
-          }
-        } else {
-          icon.foreground = tint;
-          if (primary) {
-            icon.disabled_foreground = base.disabled_label;
-            button = std::move(button).With(
-                Background{action.enabled ? VisualFill(theme.colors.primary) : base.disabled_background},
-                CornerRadius(base.corner_radii));
-          }
-        }
-      }(style, button_style);
+      style.normal.foreground = primary ? theme.colors.on_primary : theme.colors.primary;
+      if (primary) {
+        style.normal.background = theme.colors.primary;
+        style.normal.corner_radii = button_style.normal.corner_radii;
+        style.disabled.foreground = button_style.disabled.foreground;
+        style.disabled.background = button_style.disabled.background;
+      }
       return Theme(ThemeDefinition{}.Set(style), std::move(button));
     }
   }
   auto button = context.WithAccessibility(Button(label).OnClick(action.invoke).With(Enabled{action.enabled}));
   if (primary || borderless) {
     auto style = UseEnvironment<ButtonStyle>();
-    const auto fill = primary ? theme.colors.primary : Color::Transparent();
-    [&](auto& button_style) {
-      if constexpr (requires { button_style.normal; }) {
-        button_style.normal.background = fill;
-        if (borderless) button_style.disabled.background = Color::Transparent();
-      } else {
-        button_style.background = fill;
-        if (borderless) button_style.disabled_background = Color::Transparent();
-      }
-    }(style);
+    style.normal.background = primary ? theme.colors.primary : Color::Transparent();
+    if (borderless) style.disabled.background = Color::Transparent();
     style.label_style.foreground = primary ? theme.colors.on_primary : theme.colors.primary;
     return Theme(ThemeDefinition{}.Set(style), std::move(button));
   }
