@@ -3,7 +3,7 @@
 /// @file
 /// @brief A2UI 1.0 renderer, catalog registration, and hosted HuxerUI surfaces.
 ///
-/// Include <huxerui/a2ui.h> and link HuxerUI::A2UI, or import the A2UI module. Register the catalogs shared with
+/// Include <huxerui/a2ui.h> and link HuxerUI::A2UI, or import the huxerui.a2ui module. Register the catalogs shared with
 /// the Agent, advertise their capability metadata through RendererCapabilities::Metadata(), and deliver complete
 /// envelopes in transport order.
 /// The host owns message framing and delivery. Use SurfaceView() to place a surface in the application View tree.

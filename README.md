@@ -45,16 +45,15 @@ huxerui_use_library(my_app
 
 ### C++ modules with mcpp
 
-Add `Lib-A2UI` as a Git dependency in a C++23 HuxerUI application. Set `rev` to the full commit SHA or use
-`tag` with a published release tag.
+Add `huxerui.a2ui` in a C++23 HuxerUI application (from `mcpp-index` once published, or as a Git dependency with `rev`/`tag`):
 
 ```toml
 [dependencies]
-huxerui.huxerui = "0.5.5"
-Lib-A2UI = { git = "https://github.com/HuxerUI/Lib-A2UI.git", rev = "<full-commit-sha>" }
+huxerui.huxerui = "0.9.0"
+huxerui.a2ui = "0.1.0"
 ```
 
-In a module source, replace the Quick start includes with `import std;` and `import A2UI;`.
+In a module source, replace the Quick start includes with `import std;` and `import huxerui.a2ui;`.
 
 ## Quick start
 

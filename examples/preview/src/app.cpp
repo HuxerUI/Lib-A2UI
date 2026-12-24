@@ -1,6 +1,6 @@
 #if defined(HUXERUI_A2UI_PREVIEW_MODULES)
 import std;
-import A2UI;
+import huxerui.a2ui;
 #else
 #include <algorithm>
 #include <array>

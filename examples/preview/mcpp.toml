@@ -10,7 +10,7 @@ id   = "org.huxerui.lib.a2ui.preview"
 
 [dependencies]
 huxerui.huxerui = "0.9.0"
-Lib-A2UI = { path = "../.." }
+huxerui.a2ui = { path = "../.." }
 
 # `app` is a program on the desktop and the Web and the application's shared library on Android.
 # The platform shell owns the process entry, so each desktop and Apple platform names its own. On

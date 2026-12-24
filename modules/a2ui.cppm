@@ -1,11 +1,11 @@
-// Public module interface for the Lib-A2UI package. huxerui.rules checks the exports against a2ui.h.
+// Public module interface for the huxerui.a2ui package. huxerui.rules checks the exports against a2ui.h.
 
 module;
 
 #include <typeinfo>
 #include <huxerui/a2ui.h>
 
-export module A2UI;
+export module huxerui.a2ui;
 
 export import huxerui;
 
