@@ -49,7 +49,7 @@ Add `huxerui.a2ui` in a C++23 HuxerUI application (from `mcpp-index` once publis
 
 ```toml
 [dependencies]
-huxerui.huxerui = "0.9.0"
+huxerui.huxerui = "0.9.5"
 huxerui.a2ui = "0.1.0"
 ```
 
