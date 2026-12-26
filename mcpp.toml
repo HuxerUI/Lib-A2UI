@@ -18,7 +18,7 @@ id        = "org.huxerui.lib.a2ui"
 namespace = "huxerui::a2ui"
 
 [dependencies]
-huxerui.huxerui = "0.9.5"
+huxerui.huxerui = "0.9.6"
 
 [targets.huxerui_a2ui]
 kind = "lib"

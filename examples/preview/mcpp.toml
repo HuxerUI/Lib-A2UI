@@ -7,9 +7,10 @@ standard = "c++23"
 [package.metadata.huxerui]
 name = "A2UI Preview"
 id   = "org.huxerui.lib.a2ui.preview"
+resources = "resources"
 
 [dependencies]
-huxerui.huxerui = "0.9.5"
+huxerui.huxerui = "0.9.6"
 huxerui.a2ui = { path = "../.." }
 
 # `app` is a program on the desktop and the Web and the application's shared library on Android.
